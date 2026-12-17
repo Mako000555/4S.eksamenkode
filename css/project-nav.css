@@ -1,0 +1,26 @@
+.project-nav {
+  display: flex;
+  margin: 0 var(--gutter, 5vw);
+  padding: 24px 0 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(16px, 1.5vw, 24px);
+  line-height: 1.1;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+}
+.project-nav a { display: inline-flex; align-items: center; gap: 24px; color: inherit; text-decoration: none; }
+.project-nav a:hover { opacity: .6; }
+.project-nav__next { text-align: right; }
+.project-nav__arrow { display: block; width: 18px; height: 18px; flex: 0 0 18px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.project-nav__prev .project-nav__arrow { transform: rotate(-135deg); }
+.project-nav__next .project-nav__arrow { transform: rotate(45deg); }
+.project-nav + .shared-footer { padding-top: 0; }
+[data-project-nav] + [data-site-footer] .shared-footer { padding-top: 24px; }
+@media (max-width: 700px) { .project-nav { padding-top: 20px; font-size: 16px; } .project-nav a { gap: 16px; } .project-nav__arrow { width: 14px; height: 14px; flex-basis: 14px; } }
+
+@media (max-width: 767px) {
+  .film-stills { padding-bottom: 20px; }
+}

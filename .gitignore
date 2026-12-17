@@ -1,0 +1,6 @@
+.DS_Store
+
+# Large local media files (keep them out of git + GitHub Pages)
+Videoer/
+*.mp4
+

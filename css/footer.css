@@ -1,0 +1,11 @@
+.shared-footer { display: flex; padding: 40px var(--gutter, 5vw); flex-direction: column; gap: 24px; }
+.shared-footer__contact { display: flex; min-height: 160px; align-items: center; justify-content: space-between; }
+.shared-footer__contact p { margin: 0 0 16px; color: var(--muted, #575952); font-family: var(--mono, monospace); font-size: 12.5px; }
+.shared-footer__invite { color: #171a14; font-family: var(--display, Georgia, serif); font-size: 36px; line-height: .95; }
+.shared-footer__contact address { display: flex; flex-direction: column; gap: 10px; color: #171a14; font-family: var(--mono, monospace); font-size: 15px; font-style: normal; }
+.shared-footer__contact a { transition: opacity .18s ease; }
+.shared-footer__contact a:hover, .shared-footer__details a:hover { opacity: .6; }
+.shared-footer__email { font-size: 17px; text-decoration: underline; text-underline-offset: 2px; }
+.shared-footer__details { display: flex; min-height: 70px; padding-top: 15px; border-top: 1px solid #babdb2; align-items: flex-end; justify-content: space-between; color: var(--muted, #575952); font-family: var(--mono, monospace); font-size: 12.5px; }
+.shared-footer__details a { color: var(--text, #252525); font-family: Arial, sans-serif; font-size: 31px; line-height: .8; text-decoration: none; }
+@media (max-width: 700px) { .shared-footer { padding: 32px var(--gutter, 24px) 24px; } .shared-footer__contact { min-height: 0; align-items: flex-start; flex-direction: column; gap: 24px; } .shared-footer__contact p { font-size: 10px; } .shared-footer__invite { font-size: 32px; line-height: 37px; } .shared-footer__contact address { gap: 8px; font-size: 13px; line-height: 20px; } .shared-footer__email { font-size: 14px; } .shared-footer__details { min-height: 0; font-size: 10px; } }

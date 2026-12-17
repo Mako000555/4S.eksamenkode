@@ -1,0 +1,37 @@
+@font-face { font-family: "Recoleta Local"; src: url("../fonts/Recoleta-Regular_DEMO.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aptos Mono Local"; src: url("../fonts/Aptos_Mono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aptos Mono Local"; src: url("../fonts/Aptos_Mono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+:root { --background: #f5f5f3; --text: #252525; --muted: #575952; --rule: #babdb2; --display: "Recoleta Local", Georgia, serif; --mono: "Aptos Mono Local", monospace; }
+* { box-sizing: border-box; }
+html { background: var(--background); scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--background); color: var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.site-shell { min-height: 100vh; overflow-x: clip; }
+.site-header { display: flex; height: 95px; padding: 20px 72px 0; align-items: flex-start; justify-content: space-between; font-family: var(--display); font-size: 26.7px; line-height: 1.2; }
+.site-nav, .site-header nav { display: flex; gap: 30px; }
+.site-header a { transition: opacity .18s ease; }
+.site-header a:hover, .footer-contact a:hover, .footer-contact address a:hover { opacity: .6; }
+main { width: min(969px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0 80px; }
+.campaign { display: flex; flex-direction: column; gap: 48px; }
+.campaign-heading { height: 92px; text-align: center; }
+.campaign-heading h1 { margin: 0; padding-top: 25px; color: #000; font-family: var(--display); font-size: 38px; font-weight: 400; line-height: 1.2; font-variant-ligatures: none; font-feature-settings: "liga" 0; }
+.campaign-cover { display: block; width: 315px; height: 561px; margin: 0 auto; object-fit: cover; }
+.campaign-information { display: grid; min-height: 208px; grid-template-columns: 315px 1fr; gap: 12px; font-family: var(--mono); font-size: 16px; line-height: 1.55; }
+.campaign-information dl { margin: 0; }
+.campaign-information dt, .label { margin: 0; color: #252525a1; font-weight: 700; }
+.campaign-information dd { margin: 0 0 24px; }
+.campaign-information .description { margin: 24px 0 0; font-size: 16px; line-height: 1.55; }
+.film-stills { display: flex; margin-top: 64px; padding: 10px 0 24px; border-top: 1px solid var(--rule); flex-direction: column; gap: 32px; }
+.film-stills h2 { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 14px; font-weight: 400; line-height: 20px; }
+.film-stills__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.film-stills__grid img { display: block; width: 100%; aspect-ratio: 315 / 561; object-fit: cover; }
+.site-footer { display: flex; height: 341px; padding: 40px 72px; flex-direction: column; gap: 20px; }
+.footer-contact { display: flex; height: 160px; align-items: center; justify-content: space-between; }
+.footer-contact p { margin: 0 0 16px; color: var(--muted); font-family: var(--mono); font-size: 12.5px; }
+.footer-contact > div > a { font-family: var(--display); color: #171a14; font-size: 83.6px; line-height: 1.15; }
+.footer-contact address { display: flex; flex-direction: column; gap: 13px; font-family: var(--mono); font-size: 20px; font-style: normal; }
+.footer-contact address a:first-child { font-size: 24px; text-decoration: underline; text-underline-offset: 2px; }
+.footer-details { display: flex; height: 70px; padding-top: 15px; border-top: 1px solid var(--rule); align-items: flex-end; justify-content: space-between; color: var(--muted); font-family: var(--mono); font-size: 12.5px; }
+.footer-details a { font-family: Arial, sans-serif; color: var(--text); font-size: 31px; line-height: .8; }
+@media (max-width: 767px) { .site-header { height: auto; padding: 24px 20px; font-size: 18px; } .site-header nav { gap: 14px; } main { width: calc(100% - 40px); padding-top: 56px; } .campaign { gap: 40px; } .campaign-heading { height: auto; } .campaign-heading h1 { padding: 0; font-size: 28px; } .campaign-cover { width: 72vw; height: auto; aspect-ratio: 315 / 561; } .campaign-information { grid-template-columns: 1fr; gap: 32px; font-size: 13px; line-height: 21px; } .campaign-information .description { font-size: 13px; line-height: 21px; } .film-stills { margin-top: 48px; gap: 32px; } .film-stills h2 { font-size: 11px; line-height: 15px; } .film-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer { height: auto; padding: 40px 20px; } .footer-contact { height: auto; flex-direction: column; align-items: flex-start; gap: 40px; } .footer-contact > div > a { font-size: 58px; } .footer-contact address { font-size: 16px; } .footer-contact address a:first-child { font-size: 17px; } .footer-details { margin-top: 20px; font-size: 10px; } }
+@media (max-width: 480px) { .film-stills__grid { grid-template-columns: 1fr; } }
