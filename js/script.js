@@ -25,16 +25,45 @@ document.querySelectorAll(".project").forEach((project) => {
 const aboutPortrait = document.querySelector(".about-portrait");
 
 if (aboutPortrait) {
-  const portraitImages = ["../assets/0313A9D2-340E-4EF3-B331-53CEF344FD16_1_201_a.webp", "../assets/943055EA-2BF0-4558-8C5A-29B45D005835_1_201_a.webp", "../assets/B2E38972-BA92-4158-9FC7-C67098645FB6_1_201_a.webp"];
-  let portraitIndex = 0;
+  const portraitImages = [
+    "../assets/0313A9D2-340E-4EF3-B331-53CEF344FD16_1_201_a.webp",
+    "../assets/943055EA-2BF0-4558-8C5A-29B45D005835_1_201_a.webp",
+    "../assets/B2E38972-BA92-4158-9FC7-C67098645FB6_1_201_a.webp",
+  ];
 
-  portraitImages.slice(1).forEach((src) => {
-    const image = new Image();
-    image.src = src;
-  });
+  const getCurrentSrc = () => {
+    const src = aboutPortrait.getAttribute("src") || "";
+    return src;
+  };
 
-  setInterval(() => {
-    portraitIndex = (portraitIndex + 1) % portraitImages.length;
-    aboutPortrait.src = portraitImages[portraitIndex];
-  }, 150);
+  const preloadImage = (src) =>
+    new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve({ src, ok: true });
+      img.onerror = () => resolve({ src, ok: false });
+      img.src = src;
+    });
+
+  const waitForInitialImage = () =>
+    new Promise((resolve) => {
+      if (aboutPortrait.complete) return resolve();
+      aboutPortrait.addEventListener("load", resolve, { once: true });
+      aboutPortrait.addEventListener("error", resolve, { once: true });
+    });
+
+  const startPortraitAnimation = () => {
+    const startSrc = getCurrentSrc();
+    let portraitIndex = Math.max(0, portraitImages.indexOf(startSrc));
+
+    setInterval(() => {
+      portraitIndex = (portraitIndex + 1) % portraitImages.length;
+      aboutPortrait.src = portraitImages[portraitIndex];
+    }, 150);
+  };
+
+  (async () => {
+    await waitForInitialImage();
+    await Promise.all(portraitImages.map(preloadImage));
+    startPortraitAnimation();
+  })();
 }
